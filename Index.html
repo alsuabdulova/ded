@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#202b3b">
+  <title>Бинго деда в медицинском университете</title>
+  <style>
+    :root {
+      --bg: #f3f5f8; --card: #fff; --ink: #202b3b; --muted: #687586;
+      --line: #e5e9ef; --green: #168a55; --green-bg: #e7f6ee;
+      --blue: #315c91; --shadow: 0 8px 28px rgba(25,39,58,.07);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    button, input { font: inherit; }
+    .hero { background: linear-gradient(135deg,#202b3b,#344b67); color: white; padding: 24px 18px 22px; }
+    .hero-inner, main { width: min(760px,100%); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .08em; font-weight: 800; color: #a8e5c5; text-transform: uppercase; }
+    h1 { margin: 9px 0 5px; font-size: clamp(25px,7vw,34px); line-height: 1.08; }
+    .subtitle { color: #d6dfeb; font-size: 14px; line-height: 1.45; margin: 0; }
+    main { padding: 15px 13px 42px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 16px; margin-bottom: 13px; }
+    .join-panel { margin-top: -4px; }
+    .field { display: block; margin: 12px 0; }
+    .field span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    input[type=text] { width: 100%; border: 1px solid #d9e0e8; background: #fff; border-radius: 12px; padding: 13px 14px; min-height: 48px; color: var(--ink); outline: none; }
+    input[type=text]:focus { border-color: #6b91bd; box-shadow: 0 0 0 3px rgba(49,92,145,.12); }
+    .btn { border: 0; border-radius: 12px; padding: 13px 16px; min-height: 46px; font-weight: 800; cursor: pointer; }
+    .btn-primary { background: var(--ink); color: white; width: 100%; }
+    .btn-secondary { background: #eef2f6; color: var(--ink); }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .hidden { display: none !important; }
+    .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .stat { background: #f7f9fb; border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; }
+    .stat strong { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 11px; display: block; margin-top: 4px; }
+    .progress { height: 8px; background: #e9edf2; border-radius: 99px; overflow: hidden; margin-top: 13px; }
+    .progress > div { height: 100%; background: #31a66d; width: 0; transition: width .2s ease; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .toolbar .btn { flex: 1 1 145px; font-size: 13px; }
+    .room-line { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 12px; }
+    .room-code { font-weight: 900; letter-spacing: .07em; font-size: 14px; background: #edf2f7; padding: 8px 10px; border-radius: 9px; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .category { background: white; border: 1px solid var(--line); border-radius: 16px; margin: 11px 0; overflow: hidden; box-shadow: 0 3px 13px rgba(25,39,58,.035); }
+    .category-head { padding: 14px 15px 11px; background: #fbfcfd; border-bottom: 1px solid var(--line); }
+    .category-title { font-weight: 850; font-size: 15px; }
+    .category-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .item { padding: 12px 13px; border-bottom: 1px solid #eff2f5; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; }
+    .item:last-child { border-bottom: 0; }
+    .item-label { display: flex; align-items: flex-start; gap: 11px; min-width: 0; cursor: pointer; }
+    .item-label input { width: 21px; height: 21px; flex: 0 0 21px; margin: 1px 0 0; accent-color: var(--green); }
+    .item-text { font-size: 13px; line-height: 1.38; overflow-wrap: anywhere; }
+    .item-label input:checked + .item-text { color: var(--green); font-weight: 700; }
+    .count { white-space: nowrap; font-size: 11px; color: #526174; background: #f1f4f7; border-radius: 99px; padding: 6px 8px; font-variant-numeric: tabular-nums; }
+    .count.active { color: var(--green); background: var(--green-bg); font-weight: 800; }
+    .results-list { margin: 10px 0 0; padding: 0; list-style: none; }
+    .results-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.35; }
+    .results-list li:last-child { border: 0; }
+    .results-list b { white-space: nowrap; color: var(--green); }
+    .toast { position: fixed; left: 14px; right: 14px; bottom: max(14px,env(safe-area-inset-bottom)); margin: auto; max-width: 500px; background: #202b3b; color: white; border-radius: 12px; padding: 12px 14px; font-size: 13px; box-shadow: var(--shadow); z-index: 10; }
+    .foot { text-align:center; color:var(--muted); font-size:11px; padding: 14px 10px; }
+    @media (min-width: 600px) { main { padding-top: 20px; } .hero { padding: 30px 24px 28px; } .item { padding: 13px 16px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">● общая лекция · синхронизация включена</div>
+      <h1>Бинго деда в медицинском университете 🩺</h1>
+      <p class="subtitle">Каждый отмечает услышанное на лекции. Счётчики показывают, сколько будущих врачей узнали знакомые фразы.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="joinPanel" class="panel join-panel">
+      <h2 style="font-size:18px;margin:0 0 5px">Войти в комнату</h2>
+      <p class="hint" style="margin:0 0 12px">У всех студентов должны совпадать код комнаты. Имя может быть любым — подойдёт псевдоним.</p>
+      <label class="field"><span>Твоё имя или псевдоним</span><input id="nickname" type="text" maxlength="24" placeholder="Например, Студент 1" autocomplete="nickname"></label>
+      <label class="field"><span>Код комнаты</span><input id="room" type="text" maxlength="32" placeholder="Например, LEK-01" autocapitalize="characters"></label>
+      <button id="joinBtn" class="btn btn-primary">Войти и начать отмечать</button>
+      <p class="hint" style="margin:11px 0 0">Подсказка: откройте одну и ту же ссылку на телефонах и введите один код комнаты.</p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="panel">
+        <div class="room-line">
+          <div><div class="hint">Текущая комната</div><div id="roomBadge" class="room-code">LEK-01</div></div>
+          <button id="copyRoomBtn" class="btn btn-secondary" style="min-height:38px;padding:8px 11px;font-size:12px">Скопировать код</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="participants">0</strong><span>студентов в комнате</span></div>
+          <div class="stat"><strong id="myProgress">0/53</strong><span>отмечено тобой</span></div>
+          <div class="stat"><strong id="groupEvents">0/53</strong><span>пунктов уже заметила группа</span></div>
+          <div class="stat"><strong id="groupChecks">0</strong><span>всего отметок у группы</span></div>
+        </div>
+        <div class="progress"><div id="groupProgress"></div></div>
+        <div class="hint" id="progressCaption" style="margin-top:6px">Средняя доля отмеченных пунктов среди участников: 0%</div>
+        <div class="toolbar">
+          <button id="resultsBtn" class="btn btn-secondary">Итоги группы</button>
+          <button id="newRoomBtn" class="btn btn-secondary">Новая лекция</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Обновление общего счёта происходит автоматически примерно раз в 8 секунд.</p>
+      </div>
+
+      <section id="resultsPanel" class="panel hidden">
+        <h2 style="font-size:17px;margin:0">Что чаще всего услышала группа</h2>
+        <p class="hint" style="margin:5px 0 0">Рейтинг обновляется вместе с общими отметками.</p>
+        <ol id="resultsList" class="results-list"></ol>
+      </section>
+
+      <div id="categories"></div>
+    </section>
+    <div class="foot">Бинго деда в медицинском университете · общий счёт для одной группы</div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const GROUPS = [
+  { name: '1. СССР и старая медицинская школа', items: [
+    '«В Советском Союзе врачей готовили по-настоящему»',
+    'Раньше диагноз ставили без всяких КТ и МРТ',
+    'В СССР врач знал пациента, а не только его анализы',
+    'Клиническая школа тогда была намного сильнее',
+    'Сейчас всё по протоколам, а думать кто будет?',
+    'Раньше в ординатуру попадали только лучшие',
+    'Советская медицина была настоящей профилактической медициной'
+  ]},
+  { name: '2. История медицины и великие врачи', items: [
+    'Упоминает Пирогова',
+    'Вспоминает Боткина',
+    'Рассказывает о Павлове или Сеченове',
+    'Начинает тему с истории кафедры в XIX веке',
+    'Объясняет, как лечили до появления антибиотиков',
+    'Сравнивает современную медицину с земской медициной',
+    'Вспоминает, как развивалась отечественная клиническая школа'
+  ]},
+  { name: '3. Воспитание будущих врачей', items: [
+    '«Вы ещё анатомию не знаете, а уже хотите лечить людей»',
+    '«Врач — это призвание, а не просто работа»',
+    '«Больного надо видеть, а не только анализы читать»',
+    '«Что вы будете делать у постели больного?»',
+    '«Это должен знать даже студент младших курсов»',
+    '«Уберите телефоны, вы всё-таки в медицинском университете»',
+    '«Не хотите учиться — зачем тогда поступали в мед?»'
+  ]},
+  { name: '4. Клиническое мышление и диагностика', items: [
+    'Говорит, что диагноз начинается с анамнеза и осмотра',
+    '«Нельзя лечить анализы — лечить надо пациента»',
+    'Утверждает, что клиника важнее красивой картинки',
+    'Требует провести дифференциальный диагноз минимум по пяти пунктам',
+    '«Сначала синдром, потом нозология»',
+    'Спрашивает, какие диагнозы нельзя пропустить в первую очередь',
+    'Говорит, что не каждому пациенту нужны КТ и МРТ'
+  ]},
+  { name: '5. Протоколы, интернет и новые технологии', items: [
+    '«Интернет не заменит нормальный учебник»',
+    '«Искусственный интеллект никогда не заменит врача»',
+    '«Клинические рекомендации — это не повод отключать голову»',
+    '«В наше время никаких УЗИ не было — и диагнозы ставили»',
+    'Осуждает привычку студентов гуглить симптомы',
+    'Жалуется на электронные медицинские карты',
+    'Спрашивает, умеет ли кто-нибудь думать без калькулятора и компьютера'
+  ]},
+  { name: '6. Легенды кафедры и истории из практики', items: [
+    'Рассказывает случай из практики 1978 года',
+    'Говорит, что лично знал известного академика',
+    'Вспоминает пациента, диагноз которому удалось поставить только ему',
+    'Рассказывает, как раньше принимали экзамены на кафедре',
+    'Упоминает легендарного заведующего или профессора',
+    'Вспоминает дежурство в районной больнице',
+    'Рассказывает историю, которая начинается словами «однажды у нас был больной…»',
+    'Объясняет, что именно этот случай научил его быть врачом'
+  ]},
+  { name: '7. Фирменные приёмы медицинского профессора', items: [
+    'Уходит от темы лекции в сторону хирургии или анатомии',
+    'Пишет на доске схему, которую невозможно разобрать',
+    'Повторяет «запомните это» минимум три раза',
+    'Говорит «это вам не для экзамена, а для жизни»',
+    'Спрашивает «вопросы есть?» — и сам продолжает говорить',
+    'Десять минут объясняет одно медицинское сокращение',
+    'Объявляет «сейчас расскажу интересный клинический случай»',
+    'Говорит «вернёмся к нашей теме» и снова уходит в сторону',
+    'Внезапно спрашивает фамилию автора классификации',
+    'Предупреждает, что на экзамене спросит патогенез от и до'
+  ]}
+];
+
+const ITEMS = [];
+GROUPS.forEach((group, gi) => group.items.forEach((label, ii) => {
+  ITEMS.push({ id: `g${gi+1}-i${ii+1}`, label, groupIndex: gi });
+}));
+const TOTAL = ITEMS.length;
+let roomCode = '';
+let nickname = '';
+let clientId = localStorage.getItem('profBingoClientId');
+let state = { participantCount: 0, counts: {}, myChecked: [] };
+let pending = {};
+let pollHandle = null;
+let requestBusy = false;
+let toastHandle = null;
+
+if (!clientId) {
+  clientId = 'p-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+  localStorage.setItem('profBingoClientId', clientId);
+}
+
+const $ = id => document.getElementById(id);
+const defaultRoom = new URLSearchParams(location.search).get('room') || 'LEK-01';
+$('room').value = defaultRoom;
+$('nickname').value = localStorage.getItem('profBingoNickname') || '';
+
+function showToast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.remove('hidden');
+  clearTimeout(toastHandle);
+  toastHandle = setTimeout(() => $('toast').classList.add('hidden'), 2800);
+}
+
+function joinRoom() {
+  nickname = $('nickname').value.trim();
+  roomCode = $('room').value.trim().toUpperCase().replace(/[^A-ZА-Я0-9-]/g, '').slice(0,32);
+  if (!nickname) return showToast('Введи имя или псевдоним.');
+  if (!roomCode) return showToast('Введи код комнаты.');
+  localStorage.setItem('profBingoNickname', nickname);
+  $('joinBtn').disabled = true;
+  $('joinBtn').textContent = 'Подключаемся…';
+  $('joinPanel').classList.add('hidden');
+  $('appPanel').classList.remove('hidden');
+  $('roomBadge').textContent = roomCode;
+  refresh(true);
+  if (pollHandle) clearInterval(pollHandle);
+  pollHandle = setInterval(() => refresh(false), 8000);
+  try { history.replaceState(null, '', '?room=' + encodeURIComponent(roomCode)); } catch(e) {}
+}
+
+function refresh(showErrors) {
+  if (!roomCode || requestBusy || !window.google || !google.script || !google.script.run) return;
+  requestBusy = true;
+  google.script.run
+    .withSuccessHandler(data => {
+      requestBusy = false;
+      state = data || state;
+      render();
+    })
+    .withFailureHandler(err => {
+      requestBusy = false;
+      if (showErrors) showToast((err && err.message) || 'Не удалось подключиться к общей комнате.');
+    })
+    .getState(roomCode, clientId, nickname);
+}
+
+function toggleItem(itemId, checked, input) {
+  pending[itemId] = checked;
+  input.disabled = true;
+  render();
+  google.script.run
+    .withSuccessHandler(() => {
+      delete pending[itemId];
+      refresh(false);
+    })
+    .withFailureHandler(err => {
+      delete pending[itemId];
+      render();
+      showToast((err && err.message) || 'Не удалось сохранить отметку.');
+    })
+    .saveResponse(roomCode, clientId, nickname, itemId, checked);
+}
+
+function render() {
+  const mySet = new Set(state.myChecked || []);
+  const counts = state.counts || {};
+  const participants = Number(state.participantCount || 0);
+  const myCount = ITEMS.filter(item => pending[item.id] !== undefined ? pending[item.id] : mySet.has(item.id)).length;
+  const groupEvents = ITEMS.filter(item => Number(counts[item.id] || 0) > 0).length;
+  const groupChecks = Object.values(counts).reduce((sum, n) => sum + Number(n || 0), 0);
+  const percent = participants ? Math.round(groupChecks / (participants * TOTAL) * 100) : 0;
+
+  $('participants').textContent = participants;
+  $('myProgress').textContent = `${myCount}/${TOTAL}`;
+  $('groupEvents').textContent = `${groupEvents}/${TOTAL}`;
+  $('groupChecks').textContent = groupChecks;
+  $('groupProgress').style.width = Math.min(100, percent) + '%';
+  $('progressCaption').textContent = `Средняя доля отмеченных пунктов среди участников: ${percent}%`;
+
+  const root = $('categories');
+  root.innerHTML = '';
+  GROUPS.forEach((group, gi) => {
+    const groupItems = ITEMS.filter(item => item.groupIndex === gi);
+    const touched = groupItems.filter(item => Number(counts[item.id] || 0) > 0).length;
+    const section = document.createElement('section');
+    section.className = 'category';
+    const head = document.createElement('div');
+    head.className = 'category-head';
+    const title = document.createElement('div');
+    title.className = 'category-title';
+    title.textContent = group.name;
+    const sub = document.createElement('div');
+    sub.className = 'category-sub';
+    sub.textContent = `${touched} из ${groupItems.length} пунктов уже отметила группа`;
+    head.append(title, sub);
+    section.append(head);
+
+    groupItems.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'item';
+      const label = document.createElement('label');
+      label.className = 'item-label';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = pending[item.id] !== undefined ? pending[item.id] : mySet.has(item.id);
+      checkbox.addEventListener('change', () => toggleItem(item.id, checkbox.checked, checkbox));
+      const text = document.createElement('span');
+      text.className = 'item-text';
+      text.textContent = item.label;
+      label.append(checkbox, text);
+
+      const count = document.createElement('span');
+      const n = Number(counts[item.id] || 0);
+      count.className = 'count' + (n ? ' active' : '');
+      count.textContent = `${n}/${participants}`;
+      count.title = `${n} студентов отметили этот пункт`;
+      row.append(label, count);
+      section.append(row);
+    });
+    root.append(section);
+  });
+
+  renderResults(counts, participants);
+}
+
+function renderResults(counts, participants) {
+  const list = $('resultsList');
+  list.innerHTML = '';
+  const ranked = ITEMS.map(item => ({ ...item, count: Number(counts[item.id] || 0) }))
+    .filter(item => item.count > 0)
+    .sort((a,b) => b.count - a.count || a.label.localeCompare(b.label, 'ru'))
+    .slice(0, 10);
+  if (!ranked.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Пока нет отметок. Будь первым!';
+    list.append(li);
+    return;
+  }
+  ranked.forEach(item => {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = item.label;
+    const count = document.createElement('b');
+    count.textContent = `${item.count}/${participants}`;
+    li.append(label, count);
+    list.append(li);
+  });
+}
+
+$('joinBtn').addEventListener('click', joinRoom);
+$('nickname').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
+$('room').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
+$('resultsBtn').addEventListener('click', () => {
+  $('resultsPanel').classList.toggle('hidden');
+  $('resultsBtn').textContent = $('resultsPanel').classList.contains('hidden') ? 'Итоги группы' : 'Скрыть итоги';
+});
+$('copyRoomBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(roomCode);
+    showToast('Код комнаты скопирован. Отправь его одногруппникам.');
+  } catch(e) {
+    showToast('Код комнаты: ' + roomCode);
+  }
+});
+$('newRoomBtn').addEventListener('click', () => {
+  if (!confirm('Начать отдельную лекцию в новой комнате? Старые отметки останутся в прежней комнате.')) return;
+  const newCode = 'LEK-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  if (pollHandle) clearInterval(pollHandle);
+  roomCode = '';
+  $('appPanel').classList.add('hidden');
+  $('joinPanel').classList.remove('hidden');
+  $('room').value = newCode;
+  $('joinBtn').disabled = false;
+  $('joinBtn').textContent = 'Войти и начать отмечать';
+  showToast('Новый код создан. Поделись им с группой.');
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && roomCode) refresh(false); });
+</script>
+</body>
+</html>
