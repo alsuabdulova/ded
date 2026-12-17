@@ -94,3 +94,5 @@ h2 { font-size: 18px; line-height: 1.25; margin: 0 0 5px; letter-spacing: -.02em
   .count { font-size: 9px; padding: 5px 6px; }
   .button-row .button { padding-left: 8px; padding-right: 8px; font-size: 11px; }
 }
+
+.button-danger { background: #fff0f0; color: #a33c3c; }

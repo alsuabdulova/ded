@@ -4,97 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#202b3b">
-  <meta name="description" content="Общее бинго лекции в российском медицинском университете.">
+  <meta name="description" content="Личное бинго лекции в российском медицинском университете.">
   <title>Бинго деда-медика и мануальщика 🩺</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="eyebrow"><span class="live-dot"></span> МЕДИЦИНСКИЙ УНИВЕРСИТЕТ · ГРУППОВОЕ БИНГО</div>
+      <div class="eyebrow"><span class="live-dot"></span> ЛИЧНОЕ БИНГО · МЕДИЦИНСКИЙ УНИВЕРСИТЕТ</div>
       <h1>Бинго деда-медика и мануальщика 🩺</h1>
-      <p class="subtitle">Отмечайте фразы всей группой. Общий счёт обновляется автоматически.</p>
+      <p class="subtitle">Отмечай фразы прямо во время лекции. Твои отметки сохраняются на этом устройстве.</p>
     </div>
   </header>
 
   <main class="container">
-    <section id="join-panel" class="panel join-panel">
+    <section class="panel dashboard">
       <div class="section-heading">
         <div>
-          <h2>Войти в комнату</h2>
-          <p class="muted">У всех студентов должен быть одинаковый код комнаты.</p>
+          <h2>Твоя лекция</h2>
+          <p class="muted">Личные отметки · автоматическое сохранение</p>
         </div>
         <span class="pill">63 пункта</span>
       </div>
-      <form id="join-form">
-        <label class="field">
-          <span>Имя или псевдоним</span>
-          <input id="nickname" type="text" maxlength="24" placeholder="Например, Студент 1" autocomplete="nickname" required>
-        </label>
-        <label class="field">
-          <span>Код комнаты</span>
-          <input id="room-code" type="text" maxlength="32" placeholder="Например, LEK-01" autocapitalize="characters" required>
-        </label>
-        <button class="button button-primary" id="join-button" type="submit">Войти и начать отмечать</button>
-      </form>
-      <p class="small-note">Можно открыть сайт по одной ссылке и раздать её группе. Код комнаты также должен совпадать у всех.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card"><strong id="participant-count">1</strong><span>участник</span></div>
+        <div class="stat-card"><strong id="my-count">0/63</strong><span>отмечено тобой</span></div>
+        <div class="stat-card"><strong id="group-items">0/63</strong><span>выполнено пунктов</span></div>
+        <div class="stat-card"><strong id="group-checks">0</strong><span>всего отметок</span></div>
+      </div>
+
+      <div class="progress-track"><div id="group-progress" class="progress-fill"></div></div>
+      <p id="progress-caption" class="progress-caption">0% лекции отмечено.</p>
+
+      <div class="button-row">
+        <button id="results-toggle" class="button button-light" type="button">Мои отметки</button>
+        <button id="export-button" class="button button-light" type="button">Скачать список</button>
+        <button id="reset-button" class="button button-danger" type="button">Сбросить</button>
+      </div>
+      <p class="small-note dashboard-note">Никакой регистрации и общей базы не требуется. Данные хранятся в браузере этого устройства. Не очищай данные сайта, если хочешь сохранить прогресс.</p>
     </section>
 
-    <section id="app-panel" class="hidden">
-      <section class="panel dashboard">
-        <div class="room-row">
-          <div>
-            <div class="eyebrow-dark">ТЕКУЩАЯ КОМНАТА</div>
-            <div id="room-badge" class="room-code">LEK-01</div>
-          </div>
-          <button id="copy-invite" class="button button-light" type="button">Пригласить группу</button>
+    <section id="results-panel" class="panel hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Мои отмеченные фразы</h2>
+          <p class="muted">Список того, что уже произошло на лекции.</p>
         </div>
-
-        <div class="status-line">
-          <span id="connection-dot" class="status-dot status-local"></span>
-          <span id="connection-label">Локальный режим</span>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card"><strong id="participant-count">1</strong><span>участников в комнате</span></div>
-          <div class="stat-card"><strong id="my-count">0/63</strong><span>отмечено тобой</span></div>
-          <div class="stat-card"><strong id="group-items">0/63</strong><span>пунктов отметила группа</span></div>
-          <div class="stat-card"><strong id="group-checks">0</strong><span>всего отметок группы</span></div>
-        </div>
-
-        <div class="progress-track"><div id="group-progress" class="progress-fill"></div></div>
-        <p id="progress-caption" class="progress-caption">Группа пока не сделала отметок.</p>
-
-        <div class="button-row">
-          <button id="results-toggle" class="button button-light" type="button">Итоги группы</button>
-          <button id="new-room" class="button button-light" type="button">Новая лекция</button>
-        </div>
-        <p class="small-note dashboard-note">Общий счёт синхронизируется между устройствами. В локальном режиме отметки видны только в этом браузере — подключи Firebase по инструкции, чтобы включить общий режим.</p>
-      </section>
-
-      <section id="results-panel" class="panel hidden">
-        <div class="section-heading">
-          <div>
-            <h2>Самые популярные фразы</h2>
-            <p class="muted">Топ-10 по числу отметивших студентов.</p>
-          </div>
-        </div>
-        <ol id="results-list" class="results-list"></ol>
-      </section>
-
-      <div id="categories" class="categories" aria-live="polite"></div>
+      </div>
+      <ol id="results-list" class="results-list"></ol>
     </section>
 
-    <footer class="footer">Бинго деда-медика и мануальщика · играйте бережно к преподавателям 😄</footer>
+    <div id="categories" class="categories" aria-live="polite"></div>
+    <footer class="footer">Бинго деда-медика и мануальщика · удачной лекции 😄</footer>
   </main>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <!-- Firebase SDK. Questions render independently; Firebase is only needed for shared sync. -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-  <script src="./firebase-config.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
